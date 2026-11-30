@@ -21,7 +21,7 @@ class AudioTransformer extends TransformerAbstract
             $audio->id => $this->withCustomIncludes($audio, [
                 'title' => $audio->title,
                 'nid' => (string) $audio->id, // Legacy from Drupal
-                'audio_file_url' => $audio->content,
+                'audio_file_url' => $audio->content ?? 'https://www.artic.edu',
                 'audio_transcript' => StringHelpers::convertHtmlParagraphsToNewlines($audio->transcript),
                 'track_title' => null, // Legacy from Drupal
             ])
